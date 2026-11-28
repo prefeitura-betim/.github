@@ -1,0 +1,13 @@
+name: Specs e ADRs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  specs:
+    uses: prefeitura-betim/.workflow/.github/workflows/verifica-specs.yml@main
