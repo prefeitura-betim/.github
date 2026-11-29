@@ -1,0 +1,88 @@
+name: Tarefa
+description: Trabalho técnico definido — refactor, migração, documentação, infraestrutura
+title: "[task] "
+labels: ["tipo:operação"]
+body:
+  - type: textarea
+    id: eli5
+    attributes:
+      label: Explique como se eu tivesse 5 anos (ELI5)
+      description: Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar.
+      placeholder: "Os portais ainda usam uma biblioteca antiga que vai parar de receber correções de segurança."
+    validations:
+      required: true
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Por que esta tarefa existe. Se veio de outra issue ou PR, linke.
+    validations:
+      required: true
+
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Escopo
+      description: "O que entra. Igualmente importante: o que NÃO entra."
+      value: |
+        **Entra:**
+        -
+
+        **Não entra:**
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade sugerida
+      options: ["critical", "high", "medium", "low"]
+    validations:
+      required: true
+
+  - type: textarea
+    id: tecnico
+    attributes:
+      label: Informações técnicas
+      description: Arquivos, módulos, comandos, dependência de outra issue ou PR.
+    validations:
+      required: false
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

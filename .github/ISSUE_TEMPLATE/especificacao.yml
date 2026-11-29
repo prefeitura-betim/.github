@@ -1,0 +1,90 @@
+name: "Especificação ou iniciativa"
+description: "Iniciativa que precisa de spec antes do código — vira ROADMAP do domínio e specs filhas"
+title: "[spec] "
+labels: ["tipo:especificação"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Regra: **uma spec = uma feature de um domínio**, em
+        `docs/specs/<dominio>/<feature>/` (`spec.md`, `plan.md`, `tasks.md`),
+        **sem número sequencial**. Iniciativa grande vira `ROADMAP.md` do
+        domínio, listando as specs filhas. Detalhes:
+        `prefeitura-betim/.ia/especificacoes-e-adrs.md`.
+
+  - type: textarea
+    id: eli5
+    attributes:
+      label: "Explique como se eu tivesse 5 anos (ELI5)"
+      description: "Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar."
+      placeholder: "Hoje cada portal de cultura tem a própria agenda; o cidadão não acha o evento. Queremos uma agenda só."
+    validations:
+      required: true
+
+  - type: input
+    id: dominio
+    attributes:
+      label: "Domínio"
+      placeholder: "nome-do-dominio, transversal…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: "Objetivo e para quem"
+    validations:
+      required: true
+
+  - type: textarea
+    id: specs-filhas
+    attributes:
+      label: "Specs filhas previstas"
+      description: "Uma por feature. Se uma linha toca dois domínios ou dois apps, ela provavelmente são duas."
+      value: |
+        - [ ] `docs/specs/<dominio>/<feature>/` —
+        - [ ] `docs/specs/<dominio>/<feature>/` —
+    validations:
+      required: true
+
+  - type: textarea
+    id: contratos
+    attributes:
+      label: "Contratos com outros domínios"
+      description: "Interface compartilhada e QUEM é o dono (a spec do dono define; as outras só referenciam)."
+    validations:
+      required: false
+
+  - type: textarea
+    id: fora
+    attributes:
+      label: "Fora de escopo"
+    validations:
+      required: true
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

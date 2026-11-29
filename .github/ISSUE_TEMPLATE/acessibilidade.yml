@@ -1,0 +1,89 @@
+name: "Acessibilidade"
+description: "Barreira que impede ou dificulta o uso por pessoa com deficiência ou com tecnologia assistiva"
+title: "[acessibilidade] "
+labels: ["tipo:acessibilidade"]
+body:
+  - type: textarea
+    id: eli5
+    attributes:
+      label: "Explique como se eu tivesse 5 anos (ELI5)"
+      description: "Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar."
+      placeholder: "Quem usa leitor de tela não consegue enviar o formulário: o botão não tem nome, só um ícone."
+    validations:
+      required: true
+
+  - type: input
+    id: onde
+    attributes:
+      label: "Página e elemento"
+      placeholder: "https://… — botão de enviar do passo 3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: quem
+    attributes:
+      label: "Quem é afetado"
+      multiple: true
+      options:
+        - Leitor de tela (cegueira, baixa visão)
+        - Navegação só por teclado
+        - Baixa visão (zoom, contraste)
+        - Daltonismo
+        - Deficiência motora
+        - Deficiência cognitiva ou de aprendizagem
+        - Surdez (vídeo e áudio)
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: barreira
+    attributes:
+      label: "A barreira"
+      description: "O que a pessoa tenta fazer e o que impede. Se souber, o critério WCAG (ex.: 4.1.2 Nome, Função, Valor)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: como-verificou
+    attributes:
+      label: "Como foi verificado"
+      description: "Ferramenta (Lighthouse, axe, NVDA, VoiceOver, teclado), navegador e dispositivo."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: "Prioridade sugerida"
+      options: ["critical", "high", "medium", "low"]
+    validations:
+      required: true
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

@@ -1,0 +1,62 @@
+name: "Suporte ou dúvida"
+description: "Dúvida de uso, de operação ou \"como faço…\" — não é defeito nem pedido de funcionalidade"
+title: "[suporte] "
+labels: ["tipo:suporte"]
+body:
+  - type: textarea
+    id: eli5
+    attributes:
+      label: "Explique como se eu tivesse 5 anos (ELI5)"
+      description: "Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar."
+      placeholder: "Não sei como dar acesso a um novo servidor no painel."
+    validations:
+      required: true
+
+  - type: textarea
+    id: duvida
+    attributes:
+      label: "A dúvida"
+    validations:
+      required: true
+
+  - type: textarea
+    id: tentado
+    attributes:
+      label: "O que já tentou ou consultou"
+      description: "Documentação, README, AGENTS.md, outra issue."
+    validations:
+      required: false
+
+  - type: input
+    id: onde
+    attributes:
+      label: "Sistema, portal ou repositório"
+    validations:
+      required: false
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

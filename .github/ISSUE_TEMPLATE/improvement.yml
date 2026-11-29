@@ -1,0 +1,80 @@
+name: Melhoria
+description: Algo que já funciona mas pode ficar melhor — qualidade, performance, clareza
+title: "[improvement] "
+labels: ["tipo:qualidade"]
+body:
+  - type: textarea
+    id: eli5
+    attributes:
+      label: Explique como se eu tivesse 5 anos (ELI5)
+      description: Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar.
+      placeholder: "A página de unidades demora uns 8 segundos para abrir no celular, e muita gente fecha antes."
+    validations:
+      required: true
+
+  - type: textarea
+    id: situacao
+    attributes:
+      label: Situação atual
+      description: Como está hoje e por que incomoda. Se puder, com número.
+      placeholder: "A rotina de limpeza carrega todos os arquivos em memória de uma vez."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Melhoria proposta
+    validations:
+      required: true
+
+  - type: textarea
+    id: ganho
+    attributes:
+      label: Ganho esperado
+      description: O que melhora, e como medir. "Fica mais limpo" não é mensurável.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade sugerida
+      options: ["high", "medium", "low"]
+    validations:
+      required: true
+
+  - type: textarea
+    id: risco
+    attributes:
+      label: Risco de regressão
+      description: O que pode quebrar. Há teste cobrindo?
+    validations:
+      required: false
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false
