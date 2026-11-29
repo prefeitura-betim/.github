@@ -1,0 +1,121 @@
+name: Bug
+description: Algo que não funciona como deveria
+title: "[bug] "
+labels: ["tipo:bug", "status:falta-info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha o suficiente para alguém — pessoa ou IA — começar a investigar
+        sem precisar perguntar o básico de volta.
+
+  - type: textarea
+    id: eli5
+    attributes:
+      label: Explique como se eu tivesse 5 anos (ELI5)
+      description: Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar.
+      placeholder: "Quem tenta pagar o IPTU pelo celular vê uma tela branca e desiste. Pelo computador funciona."
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está acontecendo
+      description: O comportamento errado, em uma ou duas frases.
+      placeholder: "O relatório marca todos os itens como crítico, em qualquer período."
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que deveria acontecer
+      placeholder: "Só o item com divergência real deveria ficar como crítico."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Como reproduzir
+      description: Passos, endpoint, payload ou comando. Se não souber reproduzir, diga o que observou e onde.
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidências
+      description: Log, stack trace, resposta HTTP, print, ou `arquivo:linha`. Remova dado pessoal real.
+      render: shell
+    validations:
+      required: false
+
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: Impacto
+      options:
+        - Bloqueia operação — sem contorno
+        - Bloqueia operação — há contorno manual
+        - Resultado incorreto sem sinal de erro
+        - Degradação ou incômodo
+        - Cosmético
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade sugerida
+      options: ["critical", "high", "medium", "low"]
+    validations:
+      required: true
+
+  - type: input
+    id: onde
+    attributes:
+      label: Módulo ou área
+      placeholder: "nome do módulo ou da pasta afetada"
+    validations:
+      required: false
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Informações técnicas
+      description: Versão, branch, ambiente, migration aplicada, o que já foi descartado.
+    validations:
+      required: false
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

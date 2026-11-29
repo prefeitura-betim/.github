@@ -1,0 +1,81 @@
+name: "Privacidade e LGPD"
+description: "Adequação do tratamento de dados pessoais — coleta, finalidade, base legal, retenção, aviso ao titular"
+title: "[privacidade] "
+labels: ["tipo:privacidade", "security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Dado pessoal exposto agora** (vazamento, página pública mostrando CPF,
+        endereço de particular, dado de saúde)? **Não abra issue.** Use o canal
+        privado de security advisory do repositório. Este template é para
+        adequação: o que coletar, por quê, por quanto tempo e como avisar.
+        **Não cole dado pessoal real aqui.**
+
+  - type: textarea
+    id: eli5
+    attributes:
+      label: "Explique como se eu tivesse 5 anos (ELI5)"
+      description: "Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar."
+      placeholder: "O formulário de inscrição pede RG e guarda no navegador para sempre; ninguém explica por quê."
+    validations:
+      required: true
+
+  - type: textarea
+    id: tratamento
+    attributes:
+      label: "Qual tratamento de dado está em questão"
+      description: "Que dados, de quem (cidadão, servidor, criança), em que tela ou sistema."
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: "O que está inadequado"
+      description: "Coleta sem necessidade, sem base legal, sem aviso, retenção sem prazo, compartilhamento não informado, texto que promete o que o sistema não faz…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: base-legal
+    attributes:
+      label: "Finalidade e base legal (se já se sabe)"
+      description: "Ex.: LGPD art. 7º, III (execução de políticas públicas); art. 11 para dado sensível. Se não se sabe, diga — é decisão jurídica, não de código."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: "Prioridade sugerida"
+      options: ["critical", "high", "medium", "low"]
+    validations:
+      required: true
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

@@ -1,0 +1,81 @@
+name: "Encaminhamentos de reunião"
+description: "Registrar as decisões e próximas etapas de uma reunião — cada item vira (ou aponta para) uma issue"
+title: "[reuniao] "
+labels: ["tipo:encaminhamento"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de criar issue para cada item, **procure a existente** (aberta e
+        fechada, título e corpo). Se existe, comente a decisão nela e linke
+        aqui — não duplique. Não preencha o que a ata não diz.
+
+  - type: textarea
+    id: eli5
+    attributes:
+      label: "Explique como se eu tivesse 5 anos (ELI5)"
+      description: "Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar."
+      placeholder: "A secretaria revisou o portal: aprovou a página inicial, pediu fotos e horários e marcou o lançamento para terça."
+    validations:
+      required: true
+
+  - type: input
+    id: reuniao
+    attributes:
+      label: "Reunião"
+      placeholder: "Avaliação do portal com a secretaria — 09/10/2026"
+    validations:
+      required: true
+
+  - type: textarea
+    id: decisoes
+    attributes:
+      label: "Decisões"
+      description: "O que ficou decidido (cada decisão com efeito duradouro vira ADR ou comentário na issue dona)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: itens
+    attributes:
+      label: "Próximas etapas"
+      description: "Um item por linha, com responsável e a issue onde ele está."
+      value: |
+        - [ ] <responsável> — <tarefa> — #
+        - [ ] <responsável> — <tarefa> — #
+    validations:
+      required: true
+
+  - type: input
+    id: prazo
+    attributes:
+      label: "Prazo combinado (se houver)"
+    validations:
+      required: false
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

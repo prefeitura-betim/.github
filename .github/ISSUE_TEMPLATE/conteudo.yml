@@ -1,0 +1,87 @@
+name: "Conteúdo ou dado errado"
+description: "Texto, telefone, endereço, horário, sigla, link ou número errado ou desatualizado numa página"
+title: "[conteudo] "
+labels: ["tipo:conteúdo", "status:falta-info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Conteúdo de órgão público precisa de **fonte oficial**. Sem fonte, a
+        correção vira suposição — e suposição publicada é pior que o erro.
+
+  - type: textarea
+    id: eli5
+    attributes:
+      label: "Explique como se eu tivesse 5 anos (ELI5)"
+      description: "Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar."
+      placeholder: "A página da farmácia mostra o telefone antigo da Regulação; quem liga cai no setor errado."
+    validations:
+      required: true
+
+  - type: input
+    id: onde
+    attributes:
+      label: "Onde está o erro"
+      description: "URL da página (e, se souber, o arquivo do repositório)."
+      placeholder: "https://saude.betim.mg.gov.br/farmacia"
+    validations:
+      required: true
+
+  - type: textarea
+    id: atual
+    attributes:
+      label: "O que a página diz hoje"
+      description: "Copie o trecho exato."
+    validations:
+      required: true
+
+  - type: textarea
+    id: correto
+    attributes:
+      label: "O que deveria dizer"
+      description: "Se ainda não se sabe o valor certo, escreva \"a confirmar com <área>\" — não invente."
+    validations:
+      required: true
+
+  - type: textarea
+    id: fonte
+    attributes:
+      label: "Fonte oficial do valor correto"
+      description: "Link, documento, ofício ou a área responsável que confirmou (com data). Obrigatório para publicar."
+    validations:
+      required: true
+
+  - type: textarea
+    id: outros-lugares
+    attributes:
+      label: "O mesmo dado aparece em outro lugar?"
+      description: "Outros portais, apps ou páginas que repetem o dado (a correção precisa ir para todos, ou para a fonte única)."
+    validations:
+      required: false
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

@@ -1,0 +1,92 @@
+name: Feature
+description: Capacidade nova que o sistema ainda não tem
+title: "[feature] "
+labels: ["tipo:feature", "status:falta-info"]
+body:
+  - type: textarea
+    id: eli5
+    attributes:
+      label: Explique como se eu tivesse 5 anos (ELI5)
+      description: Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar.
+      placeholder: "Quem não tem CPF, como um estrangeiro, hoje não consegue pedir informação à prefeitura pelo site."
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema ou necessidade
+      description: O que hoje não é possível, e para quem. Descreva a necessidade, não a solução.
+      placeholder: "Estrangeiro sem CPF não consegue protocolar pedido de informação."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta de solução
+      description: Se já tem uma ideia. Se não tiver, deixe em branco — a necessidade acima já basta para começar.
+    validations:
+      required: false
+
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite
+      description: Como saber que ficou pronto. Cada linha deve ser verificável.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: fundamento
+    attributes:
+      label: Base legal ou regra de negócio
+      description: Lei, decreto, portaria, leiaute ou norma interna que sustenta a exigência. Cite nominalmente — evita implementar suposição.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade sugerida
+      options: ["critical", "high", "medium", "low"]
+    validations:
+      required: true
+
+  - type: textarea
+    id: impactos
+    attributes:
+      label: Impactos e dependências
+      description: Módulos afetados, contrato REST, schema, integrações, outras issues.
+    validations:
+      required: false
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

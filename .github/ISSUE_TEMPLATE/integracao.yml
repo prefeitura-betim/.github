@@ -1,0 +1,86 @@
+name: "Integração com sistema externo"
+description: "Conectar, corrigir ou mudar a conversa com gov.br, CNES ou outro sistema externo"
+title: "[integracao] "
+labels: ["tipo:integração"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Nunca cole credencial, token, chave ou certificado** — nem de teste.
+        Diga onde ela está guardada (secret do Worker, cofre), não o valor.
+
+  - type: textarea
+    id: eli5
+    attributes:
+      label: "Explique como se eu tivesse 5 anos (ELI5)"
+      description: "Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar."
+      placeholder: "O portal precisa mostrar ao cidadão o número do processo que o sistema de processos gera, e hoje mostra um código interno."
+    validations:
+      required: true
+
+  - type: input
+    id: sistema
+    attributes:
+      label: "Sistema externo"
+      placeholder: "gov.br, CNES, sistema de mapas…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: necessidade
+    attributes:
+      label: "O que a integração precisa fazer"
+      description: "Operações, dados que vão e voltam, e quem dispara (cidadão, servidor, rotina)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: contrato
+    attributes:
+      label: "Contrato e documentação"
+      description: "Link da documentação, endpoint, formato, limites (taxa, tamanho, timeout), ambiente de homologação."
+    validations:
+      required: false
+
+  - type: textarea
+    id: falha
+    attributes:
+      label: "O que acontece se o sistema externo cair"
+      description: "O cidadão vê o quê? O dado se perde? Há reprocessamento? (Ex.: \"provedor de CEP fora do ar não pode travar o envio\".)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: "Prioridade sugerida"
+      options: ["critical", "high", "medium", "low"]
+    validations:
+      required: true
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false

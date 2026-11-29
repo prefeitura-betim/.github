@@ -1,0 +1,82 @@
+name: "Decisão pendente"
+description: "Uma escolha com alternativas reais que precisa do dono (produto, área, jurídico) — termina em ADR"
+title: "[decisao] "
+labels: ["tipo:decisão", "status:bloqueado"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Quando decidida, a escolha vira um ADR em
+        `docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md`, com o **risco aceito**
+        nas consequências. Esta issue fecha com o link do ADR.
+
+  - type: textarea
+    id: eli5
+    attributes:
+      label: "Explique como se eu tivesse 5 anos (ELI5)"
+      description: "Duas ou três frases sem jargão técnico — o que acontece, com quem, e por que importa. É o que permite a quem não é da área entender e priorizar."
+      placeholder: "Para o cidadão acompanhar o pedido, pedimos só o número do processo e o CPF? Mais fácil, mas uma empresa pode ter o pedido aberto por quem souber o CNPJ."
+    validations:
+      required: true
+
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: "A pergunta"
+      description: "Uma frase, terminando em ponto de interrogação."
+    validations:
+      required: true
+
+  - type: textarea
+    id: opcoes
+    attributes:
+      label: "Opções e consequências"
+      description: "Duas ou três opções concretas. Para cada uma, o que ganha, o que perde e o custo de voltar atrás."
+      value: |
+        1. **Opção A** —
+        2. **Opção B** —
+        3. **Opção C** —
+    validations:
+      required: true
+
+  - type: textarea
+    id: recomendacao
+    attributes:
+      label: "Recomendação (se houver) e por quê"
+    validations:
+      required: false
+
+  - type: input
+    id: quem-decide
+    attributes:
+      label: "Quem decide e até quando"
+      placeholder: "Secretaria responsável, até uma data (bloqueia o lançamento)"
+    validations:
+      required: true
+
+  - type: input
+    id: spec-relacionada
+    attributes:
+      label: Spec relacionada
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, terminando em spec.md."
+      placeholder: "prefeitura-betim/<repo>:docs/specs/<dominio>/<feature>/spec.md"
+    validations:
+      required: false
+
+  - type: input
+    id: adr-relacionado
+    attributes:
+      label: ADR relacionado
+      description: "Opcional. Link permanente da main no formato prefeitura-betim/<repo>:<caminho>, para um arquivo dentro de adr/."
+      placeholder: "prefeitura-betim/<repo>:docs/adr/<dominio>/AAAA-MM-DD-<decisao>.md"
+    validations:
+      required: false
+
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Opcional. Nome da pasta em apps/ do repositório (ex.: meu-app). Quem triar converte Spec relacionada, ADR relacionado e App no bloco meta:issue no fim da issue."
+      placeholder: "meu-app"
+    validations:
+      required: false
