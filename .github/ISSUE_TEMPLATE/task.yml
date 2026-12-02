@@ -48,7 +48,11 @@ body:
     id: prioridade
     attributes:
       label: Prioridade sugerida
-      options: ["critical", "high", "medium", "low"]
+      options:
+        - "P0 — crítica: sistema parado, dado exposto ou prazo legal em risco; trabalhar já"
+        - "P1 — alta: bloqueia entrega ou usuário relevante; entra na próxima rodada"
+        - "P2 — média: importante, sem urgência; entra no planejamento normal"
+        - "P3 — baixa: desejável; pode esperar"
     validations:
       required: true
 
