@@ -25,7 +25,8 @@ Closes #
 
 ## Como testar
 
-<!-- Passos para outra pessoa reproduzir. Comandos copiáveis. -->
+<!-- Passos para outra pessoa reproduzir. Comandos copiáveis, os do repositório
+     (veja o AGENTS.md ou o README dele). -->
 
 ```bash
 <comando de validação do repositório>
@@ -33,9 +34,10 @@ Closes #
 
 ## Comandos executados localmente
 
-> A suíte pesada **não roda no CI** — roda aqui. Cole o que você executou e o
-> resultado real. Se algo falhou ou não foi executado, diga: um "não rodei" é
-> informação útil; um "passou" falso custa caro.
+> Cole os comandos do repositório que você executou e o resultado real. Se o
+> repositório não tem CI ligado, esta tabela é a única prova de validação.
+> Se algo falhou ou não foi executado, diga: um "não rodei" é informação útil;
+> um "passou" falso custa caro.
 
 | Comando | Resultado |
 |---|---|
